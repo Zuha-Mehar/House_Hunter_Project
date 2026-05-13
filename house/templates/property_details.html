@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Property Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">PROPERTY DETAILS</div>
+
+    <table class="details-table">
+
+        <tr>
+            <td><b>Property Name</b></td>
+            <td>{{ property['title'] }}</td>
+        </tr>
+
+        <tr>
+            <td><b>City</b></td>
+            <td>{{ property['city'] }}</td>
+        </tr>
+
+        <tr>
+            <td><b>Area</b></td>
+            <td>{{ property['area'] }}</td>
+        </tr>
+
+        <tr>
+            <td><b>Bedrooms</b></td>
+            <td>{{ property['rooms'] }}</td>
+        </tr>
+
+        <tr>
+            <td><b>Bathrooms</b></td>
+            <td>{{ property['bathrooms'] }}</td>
+        </tr>
+
+        <tr>
+            <td><b>Square Feet</b></td>
+            <td>{{ property['sqft'] }}</td>
+        </tr>
+
+        <tr>
+            <td><b>Furnished</b></td>
+            <td>{{ property['furnished'] }}</td>
+        </tr>
+
+        <tr>
+            <td><b>Price</b></td>
+            <td>{{ property['price'] }}</td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <a href="/dashboard">
+        <button>Back</button>
+    </a>
+
+</div>
+
+</body>
+</html>

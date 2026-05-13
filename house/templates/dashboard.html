@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        HOME DETAILS
+    </div>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by Bangalore, Villa, Whitefield, Yes..."
+            value="{{ search }}"
+        >
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <br><br>
+
+    <div class="cards">
+
+        {% for property in properties %}
+
+        <div class="card">
+
+            <img src="{{ property['image'] }}">
+
+            <div class="card-content">
+
+                <div class="card-title">
+                    {{ property['title'] }}
+                </div>
+
+                <p><b>City:</b> {{ property['city'] }}</p>
+
+                <p><b>Area:</b> {{ property['area'] }}</p>
+
+                <p><b>Rooms:</b> {{ property['rooms'] }}</p>
+
+                <p><b>Bathrooms:</b> {{ property['bathrooms'] }}</p>
+
+                <p><b>Square Feet:</b> {{ property['sqft'] }}</p>
+
+                <p><b>Furnished:</b> {{ property['furnished'] }}</p>
+
+                <p><b>Price:</b> {{ property['price'] }}</p>
+
+                <a href="/property/{{ property['id'] }}">
+
+                    <button>
+                        View Details
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
